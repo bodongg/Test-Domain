@@ -41,3 +41,12 @@ node src/cli.js --json 'https://WWW.Example.com/path'
 ```
 
 Invalid input also produces JSON with `valid: false` and an `error` message, while keeping exit status 1.
+
+### CLI output streams
+
+| Invocation | Standard output | Standard error | Exit status |
+| --- | --- | --- | --- |
+| Valid input | Hostname or JSON | Empty | `0` |
+| Invalid input in text mode | Empty | Error message | `1` |
+| Invalid input with `--json` | JSON error object | Empty | `1` |
+| Missing input or extra arguments | Empty | Usage message | `1` |
