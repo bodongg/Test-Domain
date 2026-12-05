@@ -13,3 +13,7 @@ test('accepts a URL and extracts its hostname', () => {
 test('rejects an invalid hostname', () => {
   assert.throws(() => normalizeDomain('bad_domain'), /Invalid domain/);
 });
+
+test('ignores a URL port, query, and fragment', () => {
+  assert.equal(normalizeDomain('https://Example.COM:8443/path?q=1#section'), 'example.com');
+});
